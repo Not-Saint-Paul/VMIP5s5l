@@ -19,29 +19,27 @@ if [[ ! -f "$junit_jar" ]]; then
   exit 1
 fi
 
-./scripts/build.sh
+bash ./build.sh
 java_options=()
 if [[ -n "${LAB_JACOCO_AGENT_OPTION:-}" ]]; then
   java_options+=("$LAB_JACOCO_AGENT_OPTION")
 fi
 
-if rg_available="$(command -v rg)"; then
-  search_imports=("$rg_available")
-else
-  search_imports=(grep -rE)
-fi
 check_imports() {
-  local folder="$1"
+  local folder="src/main/kotlin/$1"
   local forbidden="$2"
-  if "${search_imports[@]}" "^import ($forbidden)" "src/lab1/$folder"; then
-    printf 'FAIL: недопустимая зависимость в пакете %s\n' "$folder" >&2
-    exit 1
-  fi
+  local status=0
+  grep -rE --include='*.kt' "^[[:space:]]*import[[:space:]]+($forbidden)" "$folder" || status=$?
+  case "$status" in
+    0) printf 'FAIL: недопустимая зависимость в %s\n' "$folder" >&2; exit 1 ;;
+    1) ;;
+    *) printf 'FAIL: не удалось проверить импорты в %s\n' "$folder" >&2; exit "$status" ;;
+  esac
 }
-check_imports domain 'lab1\.(application|infrastructure|presentation)|java\.|kotlinx\.'
-check_imports application 'lab1\.(infrastructure|presentation)|java\.|kotlinx\.'
-check_imports presentation 'lab1\.infrastructure'
-check_imports infrastructure 'lab1\.presentation'
+check_imports domain '(application|infrastructure|presentation)\.|java\.|kotlinx\.'
+check_imports application '(infrastructure|presentation)\.|java\.|kotlinx\.'
+check_imports presentation 'infrastructure\.'
+check_imports infrastructure 'presentation\.'
 printf 'Правила зависимостей между слоями соблюдены.\n'
 
 stage="$(mktemp -d out/.test.XXXXXX)"

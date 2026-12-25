@@ -1,6 +1,6 @@
-package lab1.presentation
+package presentation
 
-import lab1.presentation.cli.CliArgumentsParser
+import presentation.cli.CliArgumentsParser
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test

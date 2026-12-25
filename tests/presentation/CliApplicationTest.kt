@@ -1,14 +1,14 @@
-package lab1.presentation
+package presentation
 
 import java.io.ByteArrayOutputStream
 import java.io.PrintStream
-import lab1.application.CheckAccessUseCase
-import lab1.application.port.PasswordVerifier
-import lab1.application.port.ResourceRepository
-import lab1.application.port.UserRepository
-import lab1.presentation.cli.CliApplication
-import lab1.presentation.cli.CliArgumentsParser
-import lab1.presentation.cli.HelpPrinter
+import application.CheckAccessUseCase
+import application.port.PasswordVerifier
+import application.port.ResourceRepository
+import application.port.UserRepository
+import presentation.cli.CliApplication
+import presentation.cli.CliArgumentsParser
+import presentation.cli.HelpPrinter
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test

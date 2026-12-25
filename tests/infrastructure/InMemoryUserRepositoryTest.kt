@@ -1,7 +1,7 @@
-package lab1.infrastructure
+package infrastructure
 
-import lab1.domain.model.User
-import lab1.infrastructure.persistence.InMemoryUserRepository
+import domain.model.User
+import infrastructure.persistence.InMemoryUserRepository
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Test

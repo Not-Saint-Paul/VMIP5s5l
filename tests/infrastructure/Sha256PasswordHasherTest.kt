@@ -1,7 +1,7 @@
-package lab1.infrastructure
+package infrastructure
 
-import lab1.infrastructure.security.SaltGenerator
-import lab1.infrastructure.security.Sha256PasswordHasher
+import infrastructure.security.SaltGenerator
+import infrastructure.security.Sha256PasswordHasher
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
