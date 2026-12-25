@@ -1,17 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-cd "$(dirname "${BASH_SOURCE[0]}")"
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
 source scripts/dependencies.sh
 
-if [[ ! -f out/app.jar ]]; then
-  printf 'Сначала выполните ./build.sh\n' >&2
-  exit 1
-fi
-
 jacoco_version=0.8.13
-agent=libs/jacocoagent.jar
-cli=libs/jacococli.jar
+agent=out/deps/jacocoagent-$jacoco_version.jar
+cli=out/deps/jacococli-$jacoco_version.jar
 fetch_dependency "$agent" "org/jacoco/org.jacoco.agent/$jacoco_version/org.jacoco.agent-$jacoco_version-runtime.jar"
 fetch_dependency "$cli" "org/jacoco/org.jacoco.cli/$jacoco_version/org.jacoco.cli-$jacoco_version-nodeps.jar"
 
@@ -20,7 +15,7 @@ trap 'rm -rf -- "$stage"' EXIT
 mkdir -p "$stage/classes"
 
 # Все процессы тестов дописывают данные в один отчёт; агент инструментирует только код проекта.
-JAVA_TOOL_OPTIONS="${JAVA_TOOL_OPTIONS:+$JAVA_TOOL_OPTIONS }-javaagent:$agent=destfile=$stage/jacoco.exec,includes=lab1.*" ./test.sh
+LAB_JACOCO_AGENT_OPTION="-javaagent:$agent=destfile=$stage/jacoco.exec,includes=lab1.*" ./scripts/test.sh
 
 # JaCoCo сверяет классы с тем же JAR, который выполнялся при тестировании.
 app_jar="$PWD/out/app.jar"
