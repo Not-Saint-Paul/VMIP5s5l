@@ -23,3 +23,4 @@ cli_jar="$(cd "$(dirname "$cli_jar")" && pwd)/$(basename "$cli_jar")"
 jar uf "$stage/app.jar" -C "$stage/cli" kotlinx -C "$stage/cli" META-INF/kotlinx-cli.kotlin_module
 mv -f -- "$stage/app.jar" out/app.jar
 printf 'Приложение собрано: out/app.jar\n'
+
