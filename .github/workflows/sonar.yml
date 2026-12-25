@@ -32,7 +32,7 @@ jobs:
           echo "$compiler_dir/kotlinc/bin" >> "$GITHUB_PATH"
 
       - name: Build, test and collect coverage
-        run: scripts/build.sh && ./coverage.sh
+        run: ./build.sh && ./coverage.sh
 
       - name: Analyze in SonarCloud
         if: >-
